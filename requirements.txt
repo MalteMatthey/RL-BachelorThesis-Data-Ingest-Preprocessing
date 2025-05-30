@@ -1,0 +1,5 @@
+pandas
+b2sdk==2.8.1
+timezonefinder
+python-dotenv
+matplotlib

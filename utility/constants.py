@@ -1,0 +1,3 @@
+DOWNLOADED_PREFIX = "downloaded_"
+INGEST_API_JSON_PREFIX = "ingest_api_"
+INGEST_API_JSON_SUFFIX = ".json"
