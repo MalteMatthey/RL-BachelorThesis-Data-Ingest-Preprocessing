@@ -8,13 +8,26 @@ from utility.constants import DOWNLOADED_PREFIX
 from utility.b2_downloader import B2Downloader
 
 # Configuration
-SOURCE_FILE = "estonia_2023/estonia_2023.csv"
-DESTINATION_FILE = DOWNLOADED_PREFIX + "estonia_2023.csv"
-destination_path = Path(__file__).parent / DESTINATION_FILE
+# B2 folder path (without trailing slash)
+B2_FOLDER = "estonia_2023"
 
-# Download if file doesn't exist
-if destination_path.exists():
-    print(f"File already exists: {destination_path.name}.")
-    print("Skipping download. If you want to re-download, please delete the file first.")
-else:
-    B2Downloader().download_file(SOURCE_FILE, destination_path)
+# List of files to download from the B2 folder
+FILES_TO_DOWNLOAD = [
+    # Format: (source_filename, destination_filename)
+    ("estonia_2023.csv", DOWNLOADED_PREFIX + "estonia_2023.csv"),
+]
+
+# Download files
+downloader = B2Downloader()
+
+for source_filename, destination_filename in FILES_TO_DOWNLOAD:
+    source_path = f"{B2_FOLDER}/{source_filename}"
+    destination_path = Path(__file__).parent / destination_filename
+    
+    if destination_path.exists():
+        print(f"File already exists: {destination_path.name}.")
+        print("Skipping download. If you want to re-download, please delete the file first.")
+    else:
+        print(f"Downloading {source_filename}...")
+        downloader.download_file(source_path, destination_path)
+        print(f"Downloaded: {destination_path.name}")
