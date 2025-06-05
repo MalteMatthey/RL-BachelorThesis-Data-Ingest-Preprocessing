@@ -17,6 +17,7 @@ FILES_TO_DOWNLOAD = [
     ("estonia_2023.csv", DOWNLOADED_PREFIX + "estonia_2023.csv"),
 ]
 
+### DO NOT EDIT BELOW THIS LINE ###
 # Download files
 downloader = B2Downloader()
 

@@ -5,7 +5,7 @@
 -   **Amount of Households**: [Number]
 -   **Load Data Available**: Yes / No
 -   **PV Data Available**: Yes / No
--   **Country**: [e.g., Germany]
+-   **Location**: [e.g., Karlsruhe, Germany]
 -   **Data Format**: [e.g., CSV, JSON, HDF5]
 -   **Link to Dataset**: [URL]
 -   **Link to Scientific Description**: [URL]

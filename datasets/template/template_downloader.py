@@ -18,6 +18,7 @@ FILES_TO_DOWNLOAD = [
     # Add more files as needed:
 ]
 
+### DO NOT EDIT BELOW THIS LINE ###
 # Download files
 downloader = B2Downloader()
 

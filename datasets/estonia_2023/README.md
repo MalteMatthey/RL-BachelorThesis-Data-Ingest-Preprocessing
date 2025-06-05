@@ -5,7 +5,7 @@
 -   **Amount of Households**: 1
 -   **Load Data Available**: Yes
 -   **PV Data Available**: Yes
--   **Country**: Estonia
+-   **Location**: Tallinn, Estonia
 -   **Data Format**: CSV
 -   **Link to Dataset**: https://data.taltech.ee/records/6hayh-x0h25
 -   **Link to Scientific Description**: https://doi.org/10.1038/s41597-025-04747-w
@@ -129,7 +129,7 @@ Where:
     -   **Observations**:
         -   DST start (2023-03-26): Timestamps between 03:00 and 04:00 appear at constant values (the missing hour was not skipped but filled with constant data).
         -   DST end (2023-10-29): There is no repeated hour; 02:00–03:00 is continuous instead of being doubled as expected.
-    -   **Preprocessing script handles it like that:**:
+    -   **Preprocessing script handles it like that:**:Drum of a Sister Eastland marked Anand that's. 
         1.  **Remove** the constant-filled hour during DST start (e.g., data for 2023-03-26 03:00-03:59:50).
         2.  **Insert** a synthetic fallback hour during DST end (e.g., create placeholder data or use imputation for the repeated 02:00-02:59:50 hour on 2023-10-29).
         3.  **Convert** all timestamps from Europe/Tallinn to UTC before ingesting into a database or for further analysis to ensure consistency.
