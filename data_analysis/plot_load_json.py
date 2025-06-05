@@ -74,5 +74,110 @@ def load_and_plot_json(file_path):
     plt.tight_layout()
     plt.show()
 
+def analyze_dataset_statistics(file_path):
+    """
+    Analyze and print general statistics about the dataset.
+    """
+    with open(file_path, 'r') as f:
+        data = json.load(f)
+
+    # Handle two different data formats
+    if isinstance(data, dict) and 'data' in data:
+        # Format 1 (ingest): {"data": [{"time": ..., "household_id": ..., "generation_kwh": ...}]}
+        df = pd.DataFrame(data['data'])
+        df['time'] = pd.to_datetime(df['time'])
+        load_col = 'consumption_kwh'
+    elif isinstance(data, list):
+        # Format 2 (api output): [{"timestamp": ..., "pv_generation_kwh": ..., "load_consumption_kwh": ...}]
+        df = pd.DataFrame(data)
+        df['time'] = pd.to_datetime(df['timestamp'])
+        df['household_id'] = 1  # Assign a default household_id since none provided
+        load_col = 'load_consumption_kwh'
+    else:
+        raise ValueError("Unsupported data format")
+
+    # Filter by time
+    tf = pd.to_datetime(TIME_FROM)
+    tt = pd.to_datetime(TIME_TO)
+    filtered_df = df[(df['time'] >= tf) & (df['time'] <= tt)]
+
+    print("=" * 60)
+    print("DATASET STATISTICS")
+    print("=" * 60)
+    
+    # Basic dataset info
+    print(f"Dataset file: {os.path.basename(file_path)}")
+    print(f"Time range: {TIME_FROM} to {TIME_TO}")
+    print(f"Total records: {len(filtered_df):,}")
+    print(f"Number of households: {filtered_df['household_id'].nunique()}")
+    
+    # Time range in data
+    print(f"Actual data range: {filtered_df['time'].min()} to {filtered_df['time'].max()}")
+    time_span = filtered_df['time'].max() - filtered_df['time'].min()
+    print(f"Data span: {time_span.days} days")
+    
+    print("\n" + "-" * 40)
+    print("CONSUMPTION STATISTICS")
+    print("-" * 40)
+    
+    # Overall consumption statistics
+    total_consumption = filtered_df[load_col].sum()
+    print(f"Total consumption: {total_consumption:,.2f} kWh")
+    print(f"Average consumption per record: {filtered_df[load_col].mean():.4f} kWh")
+    print(f"Median consumption per record: {filtered_df[load_col].median():.4f} kWh")
+    print(f"Standard deviation: {filtered_df[load_col].std():.4f} kWh")
+    print(f"Minimum consumption: {filtered_df[load_col].min():.4f} kWh")
+    print(f"Maximum consumption: {filtered_df[load_col].max():.4f} kWh")
+    
+    # Percentiles
+    print(f"25th percentile: {filtered_df[load_col].quantile(0.25):.4f} kWh")
+    print(f"75th percentile: {filtered_df[load_col].quantile(0.75):.4f} kWh")
+    print(f"95th percentile: {filtered_df[load_col].quantile(0.95):.4f} kWh")
+    print(f"99th percentile: {filtered_df[load_col].quantile(0.99):.4f} kWh")
+    
+    # Per household statistics if multiple households
+    if filtered_df['household_id'].nunique() > 1:
+        print("\n" + "-" * 40)
+        print("PER HOUSEHOLD STATISTICS")
+        print("-" * 40)
+        
+        household_stats = filtered_df.groupby('household_id')[load_col].agg([
+            'count', 'sum', 'mean', 'median', 'std', 'min', 'max'
+        ]).round(4)
+        
+        for hid in household_stats.index:
+            print(f"\nHousehold {hid}:")
+            print(f"  Records: {household_stats.loc[hid, 'count']:,}")
+            print(f"  Total consumption: {household_stats.loc[hid, 'sum']:,.2f} kWh")
+            print(f"  Average: {household_stats.loc[hid, 'mean']:.4f} kWh")
+            print(f"  Median: {household_stats.loc[hid, 'median']:.4f} kWh")
+            print(f"  Std dev: {household_stats.loc[hid, 'std']:.4f} kWh")
+            print(f"  Min: {household_stats.loc[hid, 'min']:.4f} kWh")
+            print(f"  Max: {household_stats.loc[hid, 'max']:.4f} kWh")
+    
+    # Check for missing or zero values
+    print("\n" + "-" * 40)
+    print("DATA QUALITY CHECKS")
+    print("-" * 40)
+    
+    missing_values = filtered_df[load_col].isna().sum()
+    zero_values = (filtered_df[load_col] == 0).sum()
+    negative_values = (filtered_df[load_col] < 0).sum()
+    
+    print(f"Missing values: {missing_values} ({missing_values/len(filtered_df)*100:.2f}%)")
+    print(f"Zero values: {zero_values} ({zero_values/len(filtered_df)*100:.2f}%)")
+    print(f"Negative values: {negative_values} ({negative_values/len(filtered_df)*100:.2f}%)")
+    
+    # Time series info
+    time_diffs = filtered_df['time'].diff().dropna()
+    if len(time_diffs) > 0:
+        most_common_interval = time_diffs.mode().iloc[0] if len(time_diffs.mode()) > 0 else time_diffs.median()
+        print(f"Most common time interval: {most_common_interval}")
+        print(f"Time intervals range: {time_diffs.min()} to {time_diffs.max()}")
+    
+    print("=" * 60)
+    print()
+
 if __name__ == "__main__":
+    analyze_dataset_statistics(JSON_FILE_PATH)
     load_and_plot_json(JSON_FILE_PATH)
