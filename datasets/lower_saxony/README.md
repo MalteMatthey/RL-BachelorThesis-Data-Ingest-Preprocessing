@@ -23,8 +23,6 @@ Dataset on electrical single-family house and heat pump load profiles in Germany
     -   PV Generation: W (AC-side active power, for households with PV and for reference systems).
 -   **Time Zone (Location)**: CET/CEST (Northern Germany)
 -   **Time Zone (Dataset)**: UTC (UNIX timestamp, seconds since 1970-01-01 00:00:00 UTC)
--   **Data Completeness (No Gaps)**: No
-    -   Explanation (if gaps exist): Gaps exist due to technical failures of data loggers, internet disconnections leading to buffer overflows, or permanent decommissioning of measurement equipment. Figure 3 in the paper details availability for each household. Small gaps (up to one day) are linearly interpolated; larger gaps are marked as NaN.
 -   **Other Household-Specific Notes**:
     -   All households are equipped with solar thermal systems for Domestic Hot Water (DHW).
     -   Separate electrical meters for household load and heat pump load.
@@ -381,6 +379,82 @@ Dataset on electrical single-family house and heat pump load profiles in Germany
     -   No ventilation system.
 
 </details>
+
+<details>
+<summary>PV System 1 (East)</summary>
+
+### PV System 1 (East)
+
+-   **Time Period**: 2018-05-01 - 2020-12-31
+-   **Sampling Interval**: 10 seconds (Original measurement interval; data also provided in aggregated resolutions of 1 min, 15 min, 60 min)
+-   **Measurement Units**:
+    -   PV Generation: W (Active Power P measured at the AC-side)
+-   **Data Completeness (No Gaps)**: No
+    -   Explanation (if gaps exist): Data completeness for the three standalone PV systems is not explicitly detailed with a chart like for household data (Fig. 3). The paper states the data is available in the HDF5 files (Table 3 lists PV1/EAST). General data handling indicates that any gaps would follow similar patterns or reasons as household data (technical failures, disconnections).
+-   **PV System Details**:
+    -   Tilt Angle (degrees): 10
+    -   Azimuth Angle (degrees): 97 (Calculated from -83° orientation where 0° = South, measuring clockwise from North as 180° - 83° = 97°)
+    -   Capacity (kWp - Peak Power): 19.5
+    -   Performance Ratio: 0.8
+    -   Temperature Model Key: open_rack_glass_polymer
+    -   Module Temperature Coefficient (Power): -0.42 %/°C
+-   **Other PV-Specific Notes**:
+    -   This is one of three PV systems measured near the district, not directly tied to one of the 38 households' internal circuits for the primary load profile study.
+    -   Inverter: Fronius Symo 20.0-3-M 
+    -   Number of Modules (Solarfabrik Vision 60 poly): 78
+
+</details>
+
+<details>
+<summary>PV System 2 (West)</summary>
+
+### PV System 2 (West)
+
+-   **Time Period**: 2018-05-01 - 2020-12-31
+-   **Sampling Interval**: 10 seconds (Original measurement interval; data also provided in aggregated resolutions of 1 min, 15 min, 60 min)
+-   **Measurement Units**:
+    -   PV Generation: W (Active Power P measured at the AC-side)
+-   **Data Completeness (No Gaps)**: No
+    -   Explanation (if gaps exist): Data completeness for the three standalone PV systems is not explicitly detailed with a chart like for household data (Fig. 3). The paper states the data is available in the HDF5 files (Table 3 lists PV1/WEST). General data handling indicates that any gaps would follow similar patterns or reasons as household data.
+-   **PV System Details**:
+    -   Tilt Angle (degrees): 10
+    -   Azimuth Angle (degrees): 277 (Calculated from 97° orientation where 0° = South, measuring clockwise from North as 180° + 97° = 277°)
+    -   Capacity (kWp - Peak Power): 19.5
+    -   Performance Ratio: 0.8
+    -   Temperature Model Key: open_rack_glass_polymer
+    -   Module Temperature Coefficient (Power): -0.42 %/°C
+-   **Other PV-Specific Notes**:
+    -   This is one of three PV systems measured near the district.
+    -   Inverter: Fronius Symo 20.0-3-M
+    -   Number of Modules (Solarfabrik Vision 60 poly): 78
+
+</details>
+
+<details>
+<summary>PV System 3 (South)</summary>
+
+### PV System 3 (South)
+
+-   **Time Period**: 2018-05-01 - 2020-12-31
+-   **Sampling Interval**: 10 seconds (Original measurement interval; data also provided in aggregated resolutions of 1 min, 15 min, 60 min)
+-   **Measurement Units**:
+    -   PV Generation: W (Active Power P measured at the AC-side)
+-   **Data Completeness (No Gaps)**: No
+    -   Explanation (if gaps exist): Data completeness for the three standalone PV systems is not explicitly detailed with a chart like for household data (Fig. 3). The paper states the data is available in the HDF5 files (Table 3 lists PV1/SOUTH). General data handling indicates that any gaps would follow similar patterns or reasons as household data.
+-   **PV System Details**:
+    -   Tilt Angle (degrees): 30
+    -   Azimuth Angle (degrees): 175 (Calculated from -5° orientation where 0° = South, measuring clockwise from North as 180° - 5° = 175°)
+    -   Capacity (kWp - Peak Power): 14.5
+    -   Performance Ratio: 0.8
+    -   Temperature Model Key: open_rack_glass_polymer
+    -   Module Temperature Coefficient (Power): -0.42 %/°C
+-   **Other PV-Specific Notes**:
+    -   This is one of three PV systems measured near the district.
+    -   The paper states: "We use the south-oriented system to estimate electricity generation of the buildings in the district with PV panels installed." (Caption of Table 2).
+    -   Inverter: Fronius Symo 15.0-3-M
+    -   Number of Modules (Solarfabrik Vision 60 poly): 58
+</details>
+
 
 ## Electricity Price Information
 
