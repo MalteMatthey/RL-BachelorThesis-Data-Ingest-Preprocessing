@@ -4,3 +4,7 @@ timezonefinder
 python-dotenv
 matplotlib
 h5py
+scipy
+scikit-learn
+numpy
+statsmodels

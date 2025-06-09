@@ -6,7 +6,11 @@ Dataset on electrical single-family house and heat pump load profiles in Germany
 -   **Amount of Households**: 38 (for individual detailed measurements, aggregated data for 68 households at substation also available)
 -   **Load Data Available**: Yes (household and separate heat pump load)
 -   **PV Data Available**: Yes (for some households, and 3 dedicated PV systems near the district)
--   **Location**: Hamelin, Germany (all households near Hamelin, postal code: 31785)
+-   **Location**: 
+    -  Hamelin, Germany 
+    -  All households near Hamelin
+    -  Postal code: 31785
+    -  Coordinates: lat: 52.10397, lon: 9.35623
 -   **Data Format**: HDF5
 -   **Link to Dataset**: [https://doi.org/10.5281/zenodo.5642902](https://doi.org/10.5281/zenodo.5642902)
 -   **Link to Scientific Description**: [https://doi.org/10.1038/s41597-022-01156-1](https://doi.org/10.1038/s41597-022-01156-1)
@@ -385,7 +389,7 @@ Dataset on electrical single-family house and heat pump load profiles in Germany
 
 ### PV System 1 (East)
 
--   **Time Period**: 2018-05-01 - 2020-12-31
+-   **Time Period**: 2018-03-07 - 2020-12-31
 -   **Sampling Interval**: 10 seconds (Original measurement interval; data also provided in aggregated resolutions of 1 min, 15 min, 60 min)
 -   **Measurement Units**:
     -   PV Generation: W (Active Power P measured at the AC-side)
@@ -395,7 +399,7 @@ Dataset on electrical single-family house and heat pump load profiles in Germany
     -   Tilt Angle (degrees): 10
     -   Azimuth Angle (degrees): 97 (Calculated from -83° orientation where 0° = South, measuring clockwise from North as 180° - 83° = 97°)
     -   Capacity (kWp - Peak Power): 19.5
-    -   Performance Ratio: 0.8
+    -   Performance Ratio: 0.85
     -   Temperature Model Key: open_rack_glass_polymer
     -   Module Temperature Coefficient (Power): -0.42 %/°C
 -   **Other PV-Specific Notes**:
@@ -410,7 +414,7 @@ Dataset on electrical single-family house and heat pump load profiles in Germany
 
 ### PV System 2 (West)
 
--   **Time Period**: 2018-05-01 - 2020-12-31
+-   **Time Period**: 2018-03-07 - 2020-12-31
 -   **Sampling Interval**: 10 seconds (Original measurement interval; data also provided in aggregated resolutions of 1 min, 15 min, 60 min)
 -   **Measurement Units**:
     -   PV Generation: W (Active Power P measured at the AC-side)
@@ -420,7 +424,7 @@ Dataset on electrical single-family house and heat pump load profiles in Germany
     -   Tilt Angle (degrees): 10
     -   Azimuth Angle (degrees): 277 (Calculated from 97° orientation where 0° = South, measuring clockwise from North as 180° + 97° = 277°)
     -   Capacity (kWp - Peak Power): 19.5
-    -   Performance Ratio: 0.8
+    -   Performance Ratio: 0.85
     -   Temperature Model Key: open_rack_glass_polymer
     -   Module Temperature Coefficient (Power): -0.42 %/°C
 -   **Other PV-Specific Notes**:
@@ -435,7 +439,7 @@ Dataset on electrical single-family house and heat pump load profiles in Germany
 
 ### PV System 3 (South)
 
--   **Time Period**: 2018-05-01 - 2020-12-31
+-   **Time Period**: 2018-03-07 - 2020-12-31
 -   **Sampling Interval**: 10 seconds (Original measurement interval; data also provided in aggregated resolutions of 1 min, 15 min, 60 min)
 -   **Measurement Units**:
     -   PV Generation: W (Active Power P measured at the AC-side)
@@ -445,7 +449,7 @@ Dataset on electrical single-family house and heat pump load profiles in Germany
     -   Tilt Angle (degrees): 30
     -   Azimuth Angle (degrees): 175 (Calculated from -5° orientation where 0° = South, measuring clockwise from North as 180° - 5° = 175°)
     -   Capacity (kWp - Peak Power): 14.5
-    -   Performance Ratio: 0.8
+    -   Performance Ratio: 0.85
     -   Temperature Model Key: open_rack_glass_polymer
     -   Module Temperature Coefficient (Power): -0.42 %/°C
 -   **Other PV-Specific Notes**:
