@@ -24,6 +24,7 @@ Dataset on electrical single-family house and heat pump load profiles in Germany
 -   **Sampling Interval**: 10s (original), also aggregated to 1min, 15min, 60min
 -   **Measurement Units**:
     -   Load: W (active power P), VA (apparent power S), VAR (reactive power Q) for household and heat pump separately. Also V (voltage), A (current), PF (power factor).
+        -   When PV System is installed, the PV Generation and Load are aggregated (negative load values are possible).
     -   PV Generation: W (AC-side active power, for households with PV and for reference systems).
 -   **Time Zone (Location)**: CET/CEST (Northern Germany)
 -   **Time Zone (Dataset)**: UTC (UNIX timestamp, seconds since 1970-01-01 00:00:00 UTC)
@@ -248,6 +249,7 @@ Dataset on electrical single-family house and heat pump load profiles in Germany
         -   Details (e.g., capacity kWh, power kW, chemistry): N/A
 -   **Other Household-Specific Notes**:
     -   Has a 0.75 kWp (estimated) PV system.
+    -   PV generation and Consumption are aggregated (negative values possible).
     -   No ventilation system.
 
 </details>
@@ -380,6 +382,7 @@ Dataset on electrical single-family house and heat pump load profiles in Germany
         -   Details (e.g., capacity kWh, power kW, chemistry): N/A
 -   **Other Household-Specific Notes**:
     -   Has a 4 kWp PV system.
+    -   PV generation and Consumption are aggregated (negative values possible).
     -   No ventilation system.
 
 </details>
