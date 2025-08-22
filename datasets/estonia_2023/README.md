@@ -59,65 +59,39 @@
 In Estonia, you get the day-ahead electricity exchange price as a feed-in tariff. For systems up to 15kW, no taxes have to be paid ([source](https://www.emta.ee/uudised/oma-tarbest-ulejaava-elektri-muugil-tulumaksu-enam-tasuda-ei-tule)). There are also no grid fees, as these only apply to consumption ([source](https://www.elia.be/-/media/project/elia/elia-site/public-consultations/2023/20230214_annexe1_bijlage1-siapartners_elia_dynamic-and-injection-tariffs-benchmark.pdf)). The day-ahead electricity exchange price is therefore also the feed-in tariff.
 
 ### Dynamic Consumption Tariff:
-The final electricity price for a consumer in Estonia comprises several elements. These include the wholesale market price for energy from the Nord Pool spot market, the supplier's operational margin, network fees for electricity transmission and distribution, a renewable energy surcharge, an electricity excise duty, and Value Added Tax (VAT). The data used to determine these components and their typical values were obtained from https://www.dayaheadmarket.eu/estonia, reflecting the Estonian electricity market conditions.
+The final electricity price for a consumer in Estonia comprises several elements: the wholesale market price for energy from the Nord Pool spot market, the supplier's operational margin, network fees, renewable energy surcharge, electricity excise duty, and Value Added Tax (VAT). The data for these components and their typical values are sourced from [dayaheadmarket.eu/estonia](https://www.dayaheadmarket.eu/estonia).
 
-To estimate the final price per kWh primarily based on the variable Nord Pool spot price (`P_spot`), a simplified formula can be constructed. This involves consolidating relatively fixed per-kWh charges and an estimated portion of monthly fees into a constant, then applying VAT.
+The Nord Pool spot price (`P_spot`) is provided in €/MWh. To estimate the final price per MWh, all constants must be converted from €/kWh to €/MWh (multiply by 1000).
 
-**Justification of Values for the Simplified Formula (derived from https://www.dayaheadmarket.eu/estonia data):**
+**Constants (converted to €/MWh):**
+- Supplier Margin: 0.0045 €/kWh × 1000 = 4.5 €/MWh
+- Network Fee: 0.0135 €/kWh × 1000 = 13.5 €/MWh
+- Renewable Support Fee: 0.0084 €/kWh × 1000 = 8.4 €/MWh
+- Electricity Excise: 0.0021 €/kWh × 1000 = 2.1 €/MWh
+- Monthly Supplier Fee: 0.01995 €/kWh × 1000 = 19.95 €/MWh
 
--   **Supplier Margin (`M_supplier`)**: A value of 0.0045 €/kWh is used, based on Alexela’s "Börsihinnaga elektripakett" which details a margin of 0.45 cent/kWh.
--   **Monthly Supplier Fee (`GG_supplier_monthly`)**: A fee of 1.99 € is assumed, also from Alexela’s "Börsihinnaga elektripakett".
--   **Network Fee (per kWh) (`N_kwh`)**: A rate of 0.0135 €/kWh is applied. The provided data indicates per-kWh delivery tariffs are "on the order of ~1.0–1.7 cent/kWh in 2024". The average of these values ((0.010 + 0.017) / 2) is taken.
--   **Monthly Network Fee (`GG_network_monthly`)**: A figure of 2.00 € is used. The data suggests a fixed monthly access fee for distribution is "on the order of €1–3 per month"; a mid-range value has been selected.
--   **Renewable Support Fee (`EEG_surcharge`)**: This is set at 0.0084 €/kWh (0.84 eurocents per kWh) as per the 2025 rate.
--   **Electricity Excise (`S_excise`)**: This is 0.0021 €/kWh (0.21 c/kWh), based on the 2024 rate of €2.10 per MWh.
--   **VAT Rate (`VAT_rate`)**: A rate of 22% (or 0.22) is used, as applicable for before 2025.
--   **Assumed Monthly Consumption (`V_monthly`)**: To convert fixed monthly fees into an equivalent per-kWh charge for the simplified formula, an average monthly consumption of **200 kWh** is assumed. This figure significantly influences the per-kWh impact of fixed fees.
+**Sum of fixed charges (before VAT):**
+`C_added_before_VAT` = 4.5 + 13.5 + 8.4 + 2.1 + 19.95 = 48.45 €/MWh
 
-**Derivation of the Simplified Formula:**
+**Formula including VAT (22%):**
+`Final Price per MWh` = (`P_spot` + 48.45) × 1.22
 
-1.  **Sum of fixed per-kWh charges (before VAT):**
-
-    `Other_kWh_charges` = `M_supplier` + `N_kwh` + `EEG_surcharge` + `S_excise`
-
-    `Other_kWh_charges` = 0.0045 + 0.0135 + 0.0084 + 0.0021 = 0.0285 €/kWh
-
-2.  **Conversion of monthly fees to a per-kWh charge (before VAT), based on 200 kWh consumption:**
-
-    `Monthly_fees_per_kWh` = (`GG_supplier_monthly` + `GG_network_monthly`) / `V_monthly`
-
-    `Monthly_fees_per_kWh` = (1.99 € + 2.00 €) / 200 kWh = 3.99 € / 200 kWh = 0.01995 €/kWh
-
-3.  **Total charges added to `P_spot` (before VAT):**
-
-    `C_added_before_VAT` = `Other_kWh_charges` + `Monthly_fees_per_kWh`
-
-    `C_added_before_VAT` = 0.0285 + 0.01995 = 0.04845 €/kWh
-
-4.  **Formula including `P_spot` and VAT:**
-
-    `Final Price per kWh` = (`P_spot` + `C_added_before_VAT`) * (1 + `VAT_rate`)
-
-    `Final Price per kWh` = (`P_spot` + 0.04845) * 1.22
-
-5.  **Simplified linear formula:**
-    `Final Price per kWh` = 1.22 * `P_spot` + (0.04845 * 1.22)
-
-    `Final Price per kWh` = 1.22 * `P_spot` + 0.059109
+**Simplified linear formula:**
+`Final Price per MWh` = 1.22 × `P_spot` + (48.45 × 1.22)  
+`Final Price per MWh` = 1.22 × `P_spot` + 59.109
 
 **Final Simplified Formula:**
 
-The estimated final electricity price per kWh can be calculated using the following formula, where `P_spot` is the Nord Pool spot price in €/kWh:
+The estimated final electricity price per MWh is:
 
-**`Final Price per kWh (€) = 1.22 * P_spot + 0.059109`**
+**`Final Price per MWh (€) = 1.22 * P_spot + 59.109`**
 
 Where:
--   `P_spot` represents the hourly Nord Pool spot price for Estonia in €/kWh.
--   The constant `0.059109` €/kWh approximates the sum of the selected supplier margin, network fees (variable and a portion of fixed fees based on an assumed 200 kWh monthly consumption), renewable energy surcharge, and electricity excise, all inclusive of 22% VAT.
+- `P_spot` is the hourly Nord Pool spot price for Estonia in €/MWh.
+- The constant `59.109` €/MWh approximates the sum of supplier margin, network fees, renewable energy surcharge, electricity excise, and monthly fees (assuming 200 kWh/month), all inclusive of 22% VAT.
 
-**Important Considerations:**
--   This formula provides an estimation based on specific assumptions (Alexela tariff for margin and supplier fee, average network fees, and an assumed 200 kWh monthly consumption for allocating fixed monthly charges).
--   Actual electricity prices will differ based on the consumer's specific energy supplier, chosen tariff, actual energy consumption (which alters the per-kWh impact of fixed monthly fees), and any future modifications to regulated fees or taxes.
+**Note:**  
+This formula is an estimation based on specific assumptions (Alexela tariff, average network fees, and 200 kWh/month consumption). Actual prices may vary depending on supplier, tariff, consumption, and future changes to fees or taxes.
 
 
 ## General Dataset Notes
