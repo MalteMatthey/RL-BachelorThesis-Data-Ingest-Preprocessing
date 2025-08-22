@@ -5,15 +5,15 @@ from datetime import datetime
 import os
 
 # Constants for filtering time range
-TIME_FROM = "2023-03-26T20:00:00Z"
-TIME_TO   = "2023-03-27T06:00:00Z"
+TIME_FROM = "2018-05-09T00:00:00Z"
+TIME_TO   = "2018-05-13T00:00:00Z"
 
 # Resample interval: '1h' for hourly, '1d' for daily (or '7d'), or None to leave as-is
-AGG_INTERVAL = '15min'
+AGG_INTERVAL = None
 
 JSON_FILE_PATH = os.path.join(
     os.path.dirname(__file__),
-    "ingest_api_consumption_output.json"
+    "ingest_api_consumption_output_NO_PV_SFH9.json"
 )
 
 def load_and_plot_json(file_path):

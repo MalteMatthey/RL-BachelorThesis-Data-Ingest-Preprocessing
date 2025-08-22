@@ -19,7 +19,7 @@ SOURCE_FILENAMES_HDF5 = ["downloaded_2018_data_15min.hdf5",
                          "downloaded_2020_data_15min.hdf5"]
 
 # User-selectable parameters for data extraction
-SELECTED_HOUSEHOLD_IDENTIFIER = "NO_PV/SFH3"  # Example: "NO_PV/SFH10", "WITH_PV/SFH13", "MISC/PV1/PV/INVERTER/EAST"
+SELECTED_HOUSEHOLD_IDENTIFIER = "NO_PV/SFH9"  # Example: "NO_PV/SFH10", "WITH_PV/SFH13", "MISC/PV1/PV/INVERTER/EAST"
 START_DATE_STR = "2018-05-06"  # YYYY-MM-DD
 END_DATE_STR = "2020-12-31"    # YYYY-MM-DD (Note: original data typically ends 31-12-2020)
 
